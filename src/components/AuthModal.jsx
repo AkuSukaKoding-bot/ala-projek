@@ -4,6 +4,7 @@ import { Flame, Lock, ShieldCheck, UserPlus, X } from 'lucide-react'
 export default function AuthModal({
   open,
   canDismiss,
+  apiAvailable = true,
   onClose,
   onLogin,
   onRegister,
@@ -146,12 +147,21 @@ export default function AuthModal({
             </div>
           )}
 
+          {!apiAvailable && (
+            <div className="auth-error">
+              Server database belum aktif di hosting statis ini (mis. Vercel).
+              Silakan gunakan <strong>Mode Tamu</strong> di bawah, atau deploy
+              backend Node (<code>npm start</code>) di Railway/Render/VPS untuk
+              akun &amp; leaderboard global.
+            </div>
+          )}
+
           {error && <div className="auth-error">{error}</div>}
 
           <button
             type="submit"
             className="primary-button full-width-btn"
-            disabled={submitting}
+            disabled={submitting || !apiAvailable}
           >
             {mode === 'login' ? <Lock size={15} /> : <UserPlus size={15} />}
             {submitting

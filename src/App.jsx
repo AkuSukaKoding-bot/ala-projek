@@ -441,6 +441,7 @@ function App() {
       <AuthModal
         open={authModalOpen}
         canDismiss={true}
+        apiAvailable={store.auth.apiAvailable}
         onClose={() => setAuthModalOpen(false)}
         onLogin={store.login}
         onRegister={store.register}
